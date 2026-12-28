@@ -37,14 +37,14 @@ export async function POST(request: Request) {
   }
 
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL;
-  const from = process.env.CONTACT_FROM_EMAIL;
+  const to = process.env.CONTACT_TO_EMAIL?.trim() || "james@liquivanta.com";
+  const from = process.env.CONTACT_FROM_EMAIL?.trim();
 
-  if (!apiKey || !to || !from) {
+  if (!apiKey || !from) {
     return NextResponse.json(
       {
         error:
-          "Enquiry delivery is not configured. The site owner must set RESEND_API_KEY, CONTACT_TO_EMAIL and CONTACT_FROM_EMAIL before messages can be sent.",
+          "The enquiry could not be delivered because email sending is not configured yet. Please try again after the site owner completes email setup.",
       },
       { status: 503 },
     );

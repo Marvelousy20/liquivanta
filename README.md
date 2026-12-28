@@ -18,7 +18,8 @@ Open [http://localhost:3000](http://localhost:3000).
 Copy `.env.example` to `.env.local` and set confirmed values.
 
 - `NEXT_PUBLIC_SITE_URL` — canonical site URL
-- `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` — required for contact and access enquiries to be delivered
+- `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` — required for contact and access enquiries to be delivered
+- `CONTACT_TO_EMAIL` — enquiry recipient; defaults to `james@liquivanta.com`
 - `AI_API_KEY`, `AI_API_URL`, `AI_MODEL` — optional; without them, deterministic forecasts remain available and AI analysis reports that it is not configured
 
 If email credentials are missing, the contact form returns an error. It does not simulate a successful send.

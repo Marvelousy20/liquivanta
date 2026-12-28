@@ -11,6 +11,9 @@ export function getSiteUrl() {
   if (configured) {
     return configured.replace(/\/$/, "");
   }
+  if (process.env.VERCEL_ENV === "production") {
+    return "https://www.liquivanta.com";
+  }
   return "http://localhost:3000";
 }
 
